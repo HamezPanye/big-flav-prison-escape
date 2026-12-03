@@ -202,14 +202,14 @@
       '#.BBB.ggg.ggg.BBB.#',
       '#_________________#',
       '#.BBB.BBBBBBB.BBB.#',
-      '#.BBB.BBBBBBB.BBB.#',
+      '#.BBBpBBBBBBB.BBB.#',
       '#.BBB.BBBBBBB.BBB.#',
       '#__________p______#',
       '#.#####xxxxx#####x#',
       '#_________p_______#',
       '#_______________p_#',
       '#_BB_kkkkkkkkk_BB_#',
-      '#_BB_kkkkkkkkk_BB_#',
+      '#_BBpkkkkkkkkk_BB_#',
       '#____kkkkkkkkk____#',
       '#____kkkkkkkkk____#',
       '#____kkkkkkkkk____#',
@@ -1813,7 +1813,7 @@
           reset(seed0 + i); state = 'play';
           let guard = 0;
           while (state === 'play' && elapsed < dbg.sim && guard++ < 1e6) update(1 / 60);
-          out.push({ seed: seed0 + i, result: state === 'play' ? 'timeout' : state, t: +elapsed.toFixed(2), maxChase: stats.maxChase });
+          out.push({ seed: seed0 + i, result: state === 'play' ? 'timeout' : state, t: +elapsed.toFixed(2), maxChase: stats.maxChase, at: [Math.floor(flav.x), Math.floor(flav.y)] });
         }
         quiet = false;
         const esc_ = out.filter((o) => o.result === 'passed');
