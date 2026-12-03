@@ -78,11 +78,13 @@
     /* top-right: clock + wanted level */
     .pe-tr { position: absolute; right: 13px; top: var(--pe-top, 10px); text-align: right; }
     .pe-clock { font-size: 12.5px; font-weight: 700; letter-spacing: .02em; color: #fff; text-shadow: 0 0 2px #000, 0 1px 3px rgba(0,0,0,.9); }
-    .pe-stars { margin-top: 6px; display: flex; gap: 1px; justify-content: flex-end; }
-    .pe-stars svg { width: 17px; height: 17px; display: block; }
-    .pe-stars path { fill: rgba(255,255,255,.14); stroke: #000; stroke-width: 2.4; stroke-linejoin: round; paint-order: stroke; }
-    .pe-stars svg.on path { fill: #ffcf2e; }
-    .pe-stars.flash svg.on { animation: pe-blink .16s steps(2) 6; }
+    .pe-tail { margin-top: 6px; display: flex; gap: 1px; justify-content: flex-end; }
+    .pe-tail svg { width: 18px; height: 18px; display: block; }
+    .pe-tail path { fill: rgba(255,255,255,.14); stroke: #000; stroke-width: 2.4; stroke-linejoin: round; paint-order: stroke; }
+    .pe-tail rect { fill: none; }
+    .pe-tail svg.on path { fill: #ff7a1c; }
+    .pe-tail svg.on rect { fill: #f3efe6; }
+    .pe-tail.flash svg.on { animation: pe-blink .16s steps(2) 6; }
     @keyframes pe-blink { 50% { opacity: .15; } }
 
     /* mission subtitle */
@@ -112,9 +114,10 @@
     .pe-hint { margin-top: 12px; font-size: 11.5px; color: rgba(255,255,255,.55); }
 
     .pe-title { background: linear-gradient(to bottom, rgba(0,0,0,0) 26%, rgba(0,0,0,.66) 52%, rgba(0,0,0,.93) 100%); }
-    .pe-wanted { display: flex; gap: 3px; margin-bottom: 12px; }
-    .pe-wanted svg { width: 21px; height: 21px; }
-    .pe-wanted path { fill: #ffcf2e; stroke: #000; stroke-width: 2.2; stroke-linejoin: round; paint-order: stroke; }
+    .pe-crew { display: flex; gap: 3px; margin-bottom: 12px; }
+    .pe-crew svg { width: 23px; height: 23px; }
+    .pe-crew path { fill: #ff7a1c; stroke: #000; stroke-width: 2.2; stroke-linejoin: round; paint-order: stroke; }
+    .pe-crew rect { fill: #f3efe6; }
     .pe-logo1 { font-size: 68px; color: #fff; white-space: nowrap; }
     .pe-logo2 { margin-top: 4px; font-size: 32px; color: #ffcf2e; letter-spacing: .03em; }
     .pe-story { margin-top: 18px; font-size: 14.5px; line-height: 1.45; color: #ebe5d8; text-shadow: 0 1px 3px #000; }
@@ -193,7 +196,7 @@
        Fences, gardens and the court are see-through: inmates can spot Flav through them. */
     map: [
       '#########E#########',
-      '#,,.....x.x....p,,#',
+      '#,,p....x.x....p,,#',
       '#.BBB.ggg.ggg.BBB.#',
       '#.BBB.ggg.ggg.BBB.#',
       '#.BBB.ggg.ggg.BBB.#',
@@ -204,7 +207,7 @@
       '#__________p______#',
       '#.#####xxxxx#####x#',
       '#_________p_______#',
-      '#_________________#',
+      '#_______________p_#',
       '#_BB_kkkkkkkkk_BB_#',
       '#_BB_kkkkkkkkk_BB_#',
       '#____kkkkkkkkk____#',
@@ -225,23 +228,24 @@
       '###################',
     ],
 
-    // Roof labels: `at` is any [column, row] inside the building.
+    // Building looks: `at` is any [column, row] inside the building.
     // roof: gravel | concrete | metal | tar     walls: beige | grey | brick | white | blue     style: 'tower'
+    // Add text: 'NAME' to any of them to paint a name on its roof.
     labels: [
-      { at: [2, 2], text: 'WARDEN', roof: 'concrete', walls: 'white' },
-      { at: [14, 2], text: 'VISITS', roof: 'gravel', walls: 'brick' },
-      { at: [2, 6], text: 'CHAPEL', roof: 'metal', walls: 'beige' },
-      { at: [6, 6], text: 'ADMIN', roof: 'concrete', walls: 'grey' },
-      { at: [14, 6], text: 'LIBRARY', roof: 'tar', walls: 'brick' },
+      { at: [2, 2], roof: 'concrete', walls: 'white' },
+      { at: [14, 2], roof: 'gravel', walls: 'brick' },
+      { at: [2, 6], roof: 'metal', walls: 'beige' },
+      { at: [6, 6], roof: 'concrete', walls: 'grey' },
+      { at: [14, 6], roof: 'tar', walls: 'brick' },
       { at: [2, 13], style: 'tower' },
       { at: [15, 13], style: 'tower' },
-      { at: [2, 22], text: 'SHOWERS', roof: 'gravel', walls: 'blue' },
-      { at: [6, 22], text: 'CELL BLOCK A', roof: 'metal', walls: 'beige' },
-      { at: [14, 22], text: 'KITCHEN', roof: 'concrete', walls: 'white' },
-      { at: [1, 26], text: 'LAUNDRY', roof: 'tar', walls: 'grey' },
-      { at: [6, 26], text: 'B BLOCK', roof: 'gravel', walls: 'brick' },
-      { at: [10, 26], text: 'C BLOCK', roof: 'metal', walls: 'beige' },
-      { at: [14, 26], text: 'WORKSHOP', roof: 'concrete', walls: 'brick' },
+      { at: [2, 22], roof: 'gravel', walls: 'blue' },
+      { at: [6, 22], roof: 'metal', walls: 'beige' },
+      { at: [14, 22], roof: 'concrete', walls: 'white' },
+      { at: [1, 26], roof: 'tar', walls: 'grey' },
+      { at: [6, 26], roof: 'gravel', walls: 'brick' },
+      { at: [10, 26], roof: 'metal', walls: 'beige' },
+      { at: [14, 26], roof: 'concrete', walls: 'brick' },
     ],
     lots: [{ at: [6, 2], kind: 'garden' }, { at: [10, 2], kind: 'tree' }],
     // Trees outside the walls: [x, y, radius] in tiles.
@@ -271,7 +275,8 @@
     const ROOFS = { gravel: '#6c6861', concrete: '#a9a59c', metal: '#8e979f', tar: '#4f4d4a' };
     const SKINS = ['#f1c27d', '#c68642', '#8d5524', '#e0ac69', '#ffd7b0', '#a86b3c', '#6b4226'];
     const HAIRS = ['#1b1b1b', '#3b2a1e', '#6b4a2b', '#2a2a2a', '#b89a70'];
-    const STAR = '<svg viewBox="0 0 24 24"><path d="M12 1.8l3.05 6.6 7.2.75-5.4 4.85 1.55 7.1L12 17.45 5.6 21.1l1.55-7.1L1.75 9.15l7.2-.75z"/></svg>';
+    // an inmate in an orange jumpsuit (head + shoulders + number patch): one per inmate, lit while he's on Flav's tail
+    const MUG = '<svg viewBox="0 0 24 24"><path d="M12 2.4a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4zM3.2 21.6c0-4.8 3.9-7.8 8.8-7.8s8.8 3 8.8 7.8z"/><rect x="9.4" y="16.4" width="5.2" height="2.9" rx=".7"/></svg>';
     const LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="#fff"/><path d="M8 10.5V8a4 4 0 018 0v2.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="12" cy="15.3" r="1.7" fill="#e0262a"/></svg>';
     const FONT = 'Archivo, "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
 
@@ -466,20 +471,20 @@
           <div class="pe-radar"><canvas class="pe-mini"></canvas><i class="pe-badge">${LOCK}</i></div>
           <div class="pe-stats"><div class="pe-g pe-stat pe-time">Time 0:00</div><div class="pe-g pe-stat pe-best"></div><div class="pe-g pe-chain"></div></div>
         </div>
-        <div class="pe-tr"><div class="pe-clock"></div><div class="pe-stars">${STAR.repeat(5)}</div></div>
+        <div class="pe-tr"><div class="pe-clock"></div><div class="pe-tail">${MUG.repeat(Math.max(1, Math.min(10, spawns.length)))}</div></div>
         <div class="pe-obj"></div>
         <div class="pe-joy"><i></i></div>`);
       const mini = hud.querySelector('.pe-mini'), mctx = mini.getContext('2d');
       const E_ = {
         time: hud.querySelector('.pe-time'), best: hud.querySelector('.pe-best'), chain: hud.querySelector('.pe-chain'),
-        clock: hud.querySelector('.pe-clock'), stars: hud.querySelector('.pe-stars'), obj: hud.querySelector('.pe-obj'),
+        clock: hud.querySelector('.pe-clock'), tail: hud.querySelector('.pe-tail'), obj: hud.querySelector('.pe-obj'),
         joy: hud.querySelector('.pe-joy'), knob: hud.querySelector('.pe-joy i'),
       };
-      const starEls = Array.from(E_.stars.querySelectorAll('svg'));
+      const tailEls = Array.from(E_.tail.querySelectorAll('svg'));
       E_.obj.innerHTML = fmt(cfg.objective);
       const fadeEl = el('div', 'pe-fade', wrap);
       const ovTitle = el('div', 'pe-ov pe-title on', wrap, `
-        <div class="pe-wanted">${STAR.repeat(5)}</div>
+        <div class="pe-crew">${MUG.repeat(Math.max(1, Math.min(10, spawns.length)))}</div>
         <div class="pe-g thick pe-logo1">${esc(cfg.title)}</div>
         <div class="pe-g pe-logo2">${esc(cfg.subtitle)}</div>
         ${cfg.story ? `<div class="pe-story">${fmt(cfg.story)}</div>` : ''}
@@ -931,7 +936,7 @@
         fadeEl.style.transitionDuration = '.5s';
         fadeEl.classList.remove('on');
         showObjective();
-        hudCache.time = hudCache.stars = hudCache.chain = null;
+        hudCache.time = hudCache.tail = hudCache.chain = null;
       }
 
       /* ================= rendering: layers (painted once) ================= */
@@ -1025,19 +1030,42 @@
         for (const s of segs) coilPath(g, s[0], s[1], s[2], s[3], 0, 0, rx, ry);
         g.stroke();
       }
-      function car(g, x, y, ang, col, R) {
-        g.save(); g.translate(x, y); g.rotate(ang);
-        g.fillStyle = 'rgba(10,14,32,0.34)'; g.beginPath(); rr(g, -0.95 + 0.13, -0.46 + 0.17, 1.9, 0.92, 0.24); g.fill();
-        g.fillStyle = col; g.strokeStyle = OUT; g.lineWidth = 0.04; g.beginPath(); rr(g, -0.95, -0.46, 1.9, 0.92, 0.24); g.fill(); g.stroke();
-        g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); rr(g, 0.5, -0.36, 0.38, 0.72, 0.14); g.fill();
-        g.fillStyle = '#26323e'; g.beginPath(); g.moveTo(0.26, -0.37); g.lineTo(0.5, -0.31); g.lineTo(0.5, 0.31); g.lineTo(0.26, 0.37); g.closePath(); g.fill(); g.stroke();
-        g.beginPath(); g.moveTo(-0.56, -0.33); g.lineTo(-0.42, -0.37); g.lineTo(-0.42, 0.37); g.lineTo(-0.56, 0.33); g.closePath(); g.fill(); g.stroke();
-        g.fillStyle = tint(col, 1.08); g.beginPath(); rr(g, -0.42, -0.35, 0.68, 0.7, 0.08); g.fill(); g.stroke();
-        g.fillStyle = '#fbfbf4'; g.beginPath(); rr(g, -0.17, -0.2, 0.2, 0.4, 0.04); g.fill(); g.stroke();
-        wtext(g, R, 'TAXI', -0.07, 0, 0.12, '#111', 0, { rot: Math.PI / 2 });
-        g.fillStyle = '#fff6c8'; g.fillRect(0.88, -0.37, 0.06, 0.14); g.fillRect(0.88, 0.23, 0.06, 0.14);
-        g.fillStyle = '#c0281e'; g.fillRect(-0.95, -0.37, 0.05, 0.14); g.fillRect(-0.95, 0.23, 0.05, 0.14);
-        g.fillStyle = col; g.fillRect(0.18, -0.52, 0.1, 0.07); g.fillRect(0.18, 0.45, 0.1, 0.07);
+      // Flav's work ute: white double-cab with a canopy over the tray, amber roof beacons and rear chevrons (front = +x)
+      function ute(g, x, y, ang, s) {
+        const L2 = 1.18, W2 = 0.48;
+        g.save(); g.translate(x, y); g.rotate(ang); g.scale(s, s);
+        g.lineJoin = 'round';
+        g.fillStyle = 'rgba(10,14,32,0.34)'; g.beginPath(); rr(g, -L2 + 0.12, -W2 + 0.16, L2 * 2, W2 * 2, 0.15); g.fill();
+        g.fillStyle = '#1b1c1f'; // tyres peeking out of the arches
+        for (const wx of [0.7, -0.66]) for (const sd of [-1, 1]) { g.beginPath(); rr(g, wx - 0.2, sd * W2 - 0.075, 0.4, 0.15, 0.05); g.fill(); }
+        g.fillStyle = '#f4f4f1'; g.strokeStyle = OUT; g.lineWidth = 0.04;
+        g.beginPath(); rr(g, -L2, -W2, L2 * 2, W2 * 2, 0.15); g.fill(); g.stroke();
+        g.fillStyle = '#2a2c30'; g.beginPath(); rr(g, L2 - 0.08, -W2 + 0.04, 0.1, W2 * 2 - 0.08, 0.04); g.fill(); // bumper + grille
+        g.fillRect(-L2 - 0.05, -0.07, 0.07, 0.14); // tow bar
+        g.fillStyle = '#fff4c4'; g.fillRect(L2 - 0.13, -W2 + 0.05, 0.07, 0.15); g.fillRect(L2 - 0.13, W2 - 0.2, 0.07, 0.15);
+        g.strokeStyle = 'rgba(0,0,0,0.13)'; g.lineWidth = 0.02; g.beginPath(); // bonnet creases
+        g.moveTo(0.52, -0.21); g.lineTo(L2 - 0.12, -0.17); g.moveTo(0.52, 0.21); g.lineTo(L2 - 0.12, 0.17); g.stroke();
+        g.fillStyle = '#27313b'; g.strokeStyle = OUT; g.lineWidth = 0.03; // windscreen
+        g.beginPath(); g.moveTo(0.27, -0.39); g.lineTo(0.52, -0.33); g.lineTo(0.52, 0.33); g.lineTo(0.27, 0.39); g.closePath(); g.fill(); g.stroke();
+        g.fillStyle = 'rgba(255,255,255,0.24)'; g.beginPath(); g.moveTo(0.31, -0.31); g.lineTo(0.46, -0.28); g.lineTo(0.46, -0.12); g.lineTo(0.31, -0.16); g.closePath(); g.fill();
+        g.fillStyle = '#fbfbf9'; g.beginPath(); rr(g, -0.33, -0.39, 0.62, 0.78, 0.07); g.fill(); g.stroke(); // cab roof
+        g.fillStyle = '#2a2c30'; g.beginPath(); rr(g, 0.1, -0.31, 0.11, 0.62, 0.03); g.fill(); // light bar + two amber beacons
+        g.fillStyle = '#ff9f1a'; g.strokeStyle = '#7a3c00'; g.lineWidth = 0.02;
+        for (const by of [-0.23, 0.23]) { g.beginPath(); g.arc(0.155, by, 0.075, 0, TAU); g.fill(); g.stroke(); }
+        g.fillStyle = 'rgba(255,255,255,0.55)'; for (const by of [-0.23, 0.23]) { g.beginPath(); g.arc(0.135, by - 0.02, 0.025, 0, TAU); g.fill(); }
+        g.fillStyle = '#27313b'; g.fillRect(-0.39, -0.33, 0.05, 0.66); // cab rear window
+        const cx0 = -L2 + 0.05, cx1 = -0.43; // canopy over the tray
+        g.fillStyle = '#e8e8e3'; g.strokeStyle = OUT; g.lineWidth = 0.035; g.beginPath(); rr(g, cx0, -W2 + 0.04, cx1 - cx0, W2 * 2 - 0.08, 0.09); g.fill(); g.stroke();
+        g.fillStyle = '#f7f7f4'; g.beginPath(); rr(g, cx0 + 0.09, -W2 + 0.12, cx1 - cx0 - 0.16, W2 * 2 - 0.24, 0.06); g.fill();
+        g.strokeStyle = '#3a3d42'; g.lineWidth = 0.035; g.lineCap = 'round'; g.beginPath(); // roof rails
+        g.moveTo(cx0 + 0.12, -0.31); g.lineTo(cx1 - 0.08, -0.31); g.moveTo(cx0 + 0.12, 0.31); g.lineTo(cx1 - 0.08, 0.31); g.stroke();
+        g.fillStyle = '#9ea3a9'; g.beginPath(); rr(g, -0.86, -0.08, 0.16, 0.16, 0.03); g.fill(); // roof vent
+        g.save(); g.beginPath(); g.rect(cx0 + 0.005, -W2 + 0.07, 0.07, W2 * 2 - 0.14); g.clip(); // rear chevrons
+        g.fillStyle = '#ffd21f'; g.fillRect(cx0, -W2, 0.08, W2 * 2);
+        g.fillStyle = '#d7261e'; for (let i = -6; i < 6; i++) { g.beginPath(); g.moveTo(cx0, i * 0.16); g.lineTo(cx0 + 0.08, i * 0.16 + 0.08); g.lineTo(cx0 + 0.08, i * 0.16 + 0.16); g.lineTo(cx0, i * 0.16 + 0.08); g.closePath(); g.fill(); }
+        g.restore();
+        g.fillStyle = '#c62a22'; g.fillRect(-L2 + 0.005, -W2 + 0.03, 0.04, 0.12); g.fillRect(-L2 + 0.005, W2 - 0.15, 0.04, 0.12); // tail lights
+        g.fillStyle = '#2a2c30'; g.fillRect(0.2, -W2 - 0.08, 0.11, 0.08); g.fillRect(0.2, W2, 0.11, 0.08); // mirrors
         g.restore();
       }
       function paintRoadAndVerge(g, R) {
@@ -1066,8 +1094,7 @@
             g.strokeStyle = 'rgba(70,64,54,0.3)'; g.lineWidth = 0.02; g.strokeRect(sx, r1 + 0.125, 0.5, (-r1 - 0.125) / 2); g.strokeRect(sx, r1 + 0.125 + (-r1 - 0.125) / 2, 0.5, (-r1 - 0.125) / 2);
           }
         }
-        car(g, gx + 3.3, r1 - 0.72, Math.PI, '#f2c230', R);
-        car(g, gx - 5.6, r0 + 0.75, 0, '#4d6f9c', R);
+        ute(g, gx + 3.5, r1 - 0.78, Math.PI, 1.12); // Flav's ride, parked at the kerb outside the gate
       }
       function paintLot(g, k) {
         const kind = k.style.kind || 'tree';
@@ -1719,16 +1746,16 @@
       }
 
       /* ================= HUD ================= */
-      const hudCache = { time: null, stars: null, chain: null };
+      const hudCache = { time: null, tail: null, chain: null };
       function updateHud() {
         const t = 'Time ' + mmss(elapsed);
         if (t !== hudCache.time) { hudCache.time = t; E_.time.textContent = t; }
         let n = 0; for (const p of inmates) if (hunting(p)) n++;
-        const stars = Math.min(5, n);
-        if (stars !== hudCache.stars) {
-          if (hudCache.stars != null && stars > hudCache.stars) { E_.stars.classList.remove('flash'); void E_.stars.offsetWidth; E_.stars.classList.add('flash'); }
-          hudCache.stars = stars;
-          starEls.forEach((s, i) => s.classList.toggle('on', i < stars));
+        const lit = Math.min(tailEls.length, n); // one icon lights up per inmate on Flav's tail
+        if (lit !== hudCache.tail) {
+          if (hudCache.tail != null && lit > hudCache.tail) { E_.tail.classList.remove('flash'); void E_.tail.offsetWidth; E_.tail.classList.add('flash'); }
+          hudCache.tail = lit;
+          tailEls.forEach((s, i) => s.classList.toggle('on', i < lit));
         }
         const c = n >= 2 ? `${n}X CHASE` : '';
         if (c !== hudCache.chain) { hudCache.chain = c; if (c) E_.chain.textContent = c; E_.chain.classList.toggle('on', !!c); }
@@ -1805,6 +1832,7 @@
         let guard = 0;
         while ((state === 'play' || state === 'passed') && clock < dbg.at && guard++ < 1e6) update(1 / 60);
         quiet = false; still = true; E_.obj.classList.remove('on');
+        if (dbg.cam) { const c = String(dbg.cam).split(',').map(Number); if (c.length === 2 && c.every(isFinite)) { cam.x = c[0]; cam.y = c[1]; } } // ?cam=x,y
         render(); updateHud();
         document.title = `AT ${dbg.at}s state=${state} flav=${flav.x.toFixed(2)},${flav.y.toFixed(2)} cam=${cam.x.toFixed(2)},${cam.y.toFixed(2)} cv=${cv.width}x${cv.height} unit=${unit.toFixed(1)}`;
       } else if (cfg.autostart) begin();
@@ -1846,7 +1874,7 @@
     layout();
     const num = (k) => (qs.has(k) && qs.get(k) !== '' ? +qs.get(k) : null);
     const debug = { bot: qs.has('bot') ? qs.get('bot') || true : false, god: qs.has('god'), seed: num('seed'), sim: qs.has('sim') ? num('sim') || 40 : 0,
-      runs: num('runs') || 1, at: num('at'), show: qs.get('show'), zoom: num('zoom') };
+      runs: num('runs') || 1, at: num('at'), show: qs.get('show'), zoom: num('zoom'), cam: qs.get('cam') };
     if (qs.has('debug') || debug.sim || debug.at != null) {
       window.addEventListener('error', (e) => { document.title = 'ERROR ' + e.message + ' @' + e.lineno; document.getElementById('pe-result').textContent = 'ERROR ' + e.message + ' @' + e.lineno; });
     }
