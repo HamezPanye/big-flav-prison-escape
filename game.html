@@ -98,6 +98,8 @@
     .pe-mute .x { display: none; fill: none; stroke: #ff5a4a; stroke-width: 2.4; stroke-linecap: round; }
     .pe-mute.off .wav { display: none; }
     .pe-mute.off .x { display: inline; }
+    .pe-mute.wait { animation: pe-pulse 1.1s ease-in-out infinite; }
+    @keyframes pe-pulse { 50% { box-shadow: inset 0 0 0 1.5px #ffcf2e, 0 0 0 6px rgba(255,207,46,.38), 0 2px 6px rgba(0,0,0,.35); } }
     @keyframes pe-blink { 50% { opacity: .15; } }
 
     /* mission subtitle */
@@ -193,7 +195,7 @@
     flav: {
       name: 'BIG FLAV',
       skin: '#e2b08a', hair: '#2b1f18', hairStyle: 'short', hat: '',
-      shirt: '#2d3f66', vest: '#d6f23c', trousers: '#2a2d35', shoes: '#151515',
+      shirt: '#2d3f66', vest: '#ff5a1f', trousers: '#2a2d35', shoes: '#151515',
       scale: 1.16,
     },
 
@@ -348,7 +350,7 @@
       title: 'BIG FLAV', subtitle: 'PRISON ESCAPE', story: '', objective: 'Find the **EXIT**. Avoid the __inmates__.', startButton: 'Start',
       busted: { title: 'BUSTED', quips: ['Caught.'], button: 'Replay' },
       passed: { title: 'MISSION PASSED', sub: '', button: 'Play again' },
-      flav: { name: 'BIG FLAV', skin: '#e2b08a', hair: '#2b1f18', hairStyle: 'short', hat: '', shirt: '#2d3f66', vest: '#d6f23c', trousers: '#2a2d35', shoes: '#151515', scale: 1.16 },
+      flav: { name: 'BIG FLAV', skin: '#e2b08a', hair: '#2b1f18', hairStyle: 'short', hat: '', shirt: '#2d3f66', vest: '#ff5a1f', trousers: '#2a2d35', shoes: '#151515', scale: 1.16 },
       speed: { flav: 4.6, chase: 0.87, wander: 0.42 },
       sight: { front: 6, back: 3, memory: 1.2, reaction: 0.4, grace: 1 },
       hudTop: 10,         // px from the top for the HUD (inside Wrapped, clear its top bar: ~58)
@@ -697,13 +699,14 @@
       function playMusic() {
         if (!music || musicOff || dead || !music.paused || document.hidden) return;
         const p = music.play();
-        if (p && p.catch) p.catch(() => { /* not allowed yet: the next click / tap / key will try again */ });
+        if (p && p.then) p.then(() => muteBtn.classList.remove('wait'), () => { if (!musicOff) muteBtn.classList.add('wait'); }); // not allowed yet: the next click / tap / key tries again
       }
       function toggleMusic() {
         musicOff = !musicOff;
         try { localStorage.setItem('bigflav-music-off', musicOff ? '1' : '0'); } catch (e) { /* private mode */ }
         if (musicOff) music.pause(); else playMusic();
         muteBtn.classList.toggle('off', musicOff);
+        if (musicOff) muteBtn.classList.remove('wait');
       }
       const GESTURES = ['pointerup', 'touchend', 'mousedown', 'keydown', 'click'];
       const onGesture = () => playMusic();
