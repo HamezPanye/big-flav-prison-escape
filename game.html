@@ -12,7 +12,7 @@
     A single-file, top-down prison maze in the style of the old handheld GTA games.
     Open this file in any browser. W A S D (or the arrow keys) to move; drag on a touchscreen.
 
-    • Everything you might want to change lives in window.PRISON_ESCAPE below (text, Flav's
+    • Everything you might want to change lives in window.PRISON_ESCAPE below (text, Flavian's
       outfit, speeds, the map itself).
     • The game mounts into any element:  PrisonEscape.mount(element, window.PRISON_ESCAPE)
       It is designed for the same 360-wide portrait stage as EM Wrapped, so it can become a slide later.
@@ -157,23 +157,23 @@
   window.PRISON_ESCAPE = {
     title: 'BIG FLAV',
     subtitle: 'PRISON ESCAPE',
-    story: 'Flav popped in for work.\nNobody showed him the way out.',
+    story: 'Flavian popped in for work.\nNobody showed him the way out.',
     objective: 'Find the **EXIT**. Avoid the __inmates__.',   // **yellow**  __orange__
     startButton: 'Start',
     busted: {
       title: 'BUSTED',
       quips: [
-        'Flav has been made an honorary inmate.',
+        'Flavian has been made an honorary inmate.',
         'New cellmate acquired.',
-        'Visiting hours are over, Flav.',
+        'Visiting hours are over, Flavian.',
         'Should have signed out at reception.',
-        "Flav's on the laundry rota now.",
+        "Flavian's on the laundry rota now.",
       ],
       button: 'Replay',
     },
-    passed: { title: 'MISSION PASSED', sub: 'FLAV IS A FREE MAN', button: 'Play again' },
+    passed: { title: 'MISSION PASSED', sub: 'FLAVIAN IS A FREE MAN', button: 'Play again' },
 
-    // Flav (the player). hairStyle: 'short' | 'buzz' | 'bald'.  hat: '' | 'hardhat'
+    // Flavian (the player). hairStyle: 'short' | 'buzz' | 'bald'.  hat: '' | 'hardhat'
     flav: {
       name: 'BIG FLAV',
       skin: '#e2b08a', hair: '#2b1f18', hairStyle: 'short', hat: '',
@@ -181,19 +181,19 @@
       scale: 1.16,
     },
 
-    // Tiles per second. chase / wander are fractions of Flav's speed ("slightly slower" = 0.87).
+    // Tiles per second. chase / wander are fractions of Flavian's speed ("slightly slower" = 0.87).
     speed: { flav: 4.6, chase: 0.85, wander: 0.42 },
-    // Inmates spot Flav up to `front` tiles ahead (`back` behind them) with a clear line of sight,
+    // Inmates spot Flavian up to `front` tiles ahead (`back` behind them) with a clear line of sight,
     // react after `reaction` s, and keep chasing for `memory` s after losing sight of him.
-    // Nobody notices Flav during the first `grace` s of a run.
+    // Nobody notices Flavian during the first `grace` s of a run.
     sight: { front: 6, back: 3, memory: 1.2, reaction: 0.4, grace: 1 },
 
     /* The prison. One character per tile:
          #  wall (razor wire on top)      B  building (see labels)
          x  double fence + razor wire     g  fenced garden / tree lot     k  fenced basketball court
          .  concrete   _  asphalt   ,  grass   (all walkable)
-         S  Flav's start   E  the exit   p  an inmate
-       Fences, gardens and the court are see-through: inmates can spot Flav through them. */
+         S  Flavian's start   E  the exit   p  an inmate
+       Fences, gardens and the court are see-through: inmates can spot Flavian through them. */
     map: [
       '#########E#########',
       '#,,p....x.x....p,,#',
@@ -266,16 +266,16 @@
     const OUT = '#16181c';                       // cel outline colour
     const KB = 0.08, KW = 0.05, KF = 0.03;       // perspective: building / wall / fence height factors
     const FB = 1 + KB, FW = 1 + KW, FF = 1 + KF;
-    const PR = 0.29;                             // Flav's collision half-size (tiles)
+    const PR = 0.29;                             // Flavian's collision half-size (tiles)
     const CHAR = 1.2;                            // drawing scale for people
-    const CATCH_R = 0.58;                        // centre distance at which an inmate grabs Flav
+    const CATCH_R = 0.58;                        // centre distance at which an inmate grabs Flavian
     const LEASH = 5;                             // wandering inmates stay this many steps from home
     const SIDE_LIGHT = { N: 0.97, W: 0.86, S: 0.6, E: 0.7 };
     const WALLS = { beige: '#cdbf9f', grey: '#a8adb2', brick: '#a65b43', white: '#dad6cc', blue: '#8fa3b5' };
     const ROOFS = { gravel: '#6c6861', concrete: '#a9a59c', metal: '#8e979f', tar: '#4f4d4a' };
     const SKINS = ['#f1c27d', '#c68642', '#8d5524', '#e0ac69', '#ffd7b0', '#a86b3c', '#6b4226'];
     const HAIRS = ['#1b1b1b', '#3b2a1e', '#6b4a2b', '#2a2a2a', '#b89a70'];
-    // an inmate in an orange jumpsuit (head + shoulders + number patch): one per inmate, lit while he's on Flav's tail
+    // an inmate in an orange jumpsuit (head + shoulders + number patch): one per inmate, lit while he's on Flavian's tail
     const MUG = '<svg viewBox="0 0 24 24"><path d="M12 2.4a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4zM3.2 21.6c0-4.8 3.9-7.8 8.8-7.8s8.8 3 8.8 7.8z"/><rect x="9.4" y="16.4" width="5.2" height="2.9" rx=".7"/></svg>';
     const LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="#fff"/><path d="M8 10.5V8a4 4 0 018 0v2.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="12" cy="15.3" r="1.7" fill="#e0262a"/></svg>';
     const FONT = 'Archivo, "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
@@ -690,7 +690,7 @@
       ovBusted.querySelector('.pe-replay').addEventListener('click', (e) => { e.stopPropagation(); restart(); });
       ovPassed.querySelector('.pe-again').addEventListener('click', (e) => { e.stopPropagation(); restart(); });
 
-      /* ================= Flav ================= */
+      /* ================= Flavian ================= */
       function freeAt(x, y) {
         const x0 = Math.floor(x - PR), x1 = Math.floor(x + PR), y0 = Math.floor(y - PR), y1 = Math.floor(y + PR);
         for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) if (!walkP(tx, ty)) return false;
@@ -773,7 +773,7 @@
           if (walkAI(nx, ny) && !taken(nx, ny, p)) opts.push({ x: nx, y: ny, dx, dy });
         }
         if (!opts.length) return null;
-        if (p.state === 'chase') { // follow the shortest path towards Flav
+        if (p.state === 'chase') { // follow the shortest path towards Flavian
           const here = playerField[cy * W + cx];
           let best = null, bd = here < 0 ? 1e9 : here;
           for (const o of opts) { const v = playerField[o.y * W + o.x]; if (v >= 0 && v < bd) { bd = v; best = o; } }
@@ -1030,7 +1030,7 @@
         for (const s of segs) coilPath(g, s[0], s[1], s[2], s[3], 0, 0, rx, ry);
         g.stroke();
       }
-      // Flav's work ute: white double-cab with a canopy over the tray and rear chevrons (front = +x)
+      // Flavian's work ute: white double-cab with a canopy over the tray and rear chevrons (front = +x)
       function ute(g, x, y, ang, s) {
         const L2 = 1.18, W2 = 0.48;
         g.save(); g.translate(x, y); g.rotate(ang); g.scale(s, s);
@@ -1090,7 +1090,7 @@
             g.strokeStyle = 'rgba(70,64,54,0.3)'; g.lineWidth = 0.02; g.strokeRect(sx, r1 + 0.125, 0.5, (-r1 - 0.125) / 2); g.strokeRect(sx, r1 + 0.125 + (-r1 - 0.125) / 2, 0.5, (-r1 - 0.125) / 2);
           }
         }
-        ute(g, gx + 3.5, r1 - 0.78, Math.PI, 1.12); // Flav's ride, parked at the kerb outside the gate
+        ute(g, gx + 3.5, r1 - 0.78, Math.PI, 1.12); // Flavian's ride, parked at the kerb outside the gate
       }
       function paintLot(g, k) {
         const kind = k.style.kind || 'tree';
@@ -1166,7 +1166,7 @@
           g.moveTo(ax, ay - 0.3); g.lineTo(ax + 0.22, ay - 0.06); g.lineTo(ax + 0.08, ay - 0.06); g.lineTo(ax + 0.08, ay + 0.3);
           g.lineTo(ax - 0.08, ay + 0.3); g.lineTo(ax - 0.08, ay - 0.06); g.lineTo(ax - 0.22, ay - 0.06); g.closePath(); g.fill();
         }
-        // Flav's toolbox, left where he was working
+        // Flavian's toolbox, left where he was working
         const tx = startT.x + 0.98, ty = startT.y + 0.22;
         g.fillStyle = 'rgba(10,14,30,0.3)'; g.fillRect(tx - 0.2 + 0.05, ty - 0.11 + 0.06, 0.4, 0.22);
         g.fillStyle = '#c8322b'; g.strokeStyle = OUT; g.lineWidth = 0.03; g.fillRect(tx - 0.2, ty - 0.11, 0.4, 0.22); g.strokeRect(tx - 0.2, ty - 0.11, 0.4, 0.22);
@@ -1697,7 +1697,7 @@
         ctx.beginPath(); ctx.moveTo(axr - 0.3, ay - 0.2); ctx.lineTo(axr, ay + 0.08); ctx.lineTo(axr + 0.3, ay - 0.2); ctx.lineTo(axr + 0.3, ay + 0.02);
         ctx.lineTo(axr, ay + 0.3); ctx.lineTo(axr - 0.3, ay + 0.02); ctx.closePath();
         ctx.fillStyle = '#ffcf2e'; ctx.fill(); ctx.lineWidth = 0.05; ctx.strokeStyle = OUT; ctx.lineJoin = 'round'; ctx.stroke();
-        // Flav's name tag at the start
+        // Flavian's name tag at the start
         const tagA = state === 'title' ? 1 : state === 'play' ? clamp(1 - (elapsed - 2.4) / 0.5, 0, 1) : 0;
         if (tagA > 0) {
           const ty = flav.y - 1.0 + Math.sin(clock * 4) * 0.06;
@@ -1732,7 +1732,7 @@
         mctx.fillStyle = '#ffcf2e'; mctx.strokeStyle = '#000'; mctx.lineWidth = 1.6 * k;
         mctx.fillRect(-4 * k, -4 * k, 8 * k, 8 * k); mctx.strokeRect(-4 * k, -4 * k, 8 * k, 8 * k);
         mctx.restore();
-        // Flav: arrow in the centre
+        // Flavian: arrow in the centre
         mctx.save(); mctx.translate(c, c); mctx.rotate(flav.ang);
         mctx.beginPath(); mctx.moveTo(6.5 * k, 0); mctx.lineTo(-4.5 * k, -4.6 * k); mctx.lineTo(-2.2 * k, 0); mctx.lineTo(-4.5 * k, 4.6 * k); mctx.closePath();
         mctx.fillStyle = '#fff'; mctx.fill(); mctx.lineWidth = 1.4 * k; mctx.strokeStyle = '#000'; mctx.lineJoin = 'round'; mctx.stroke();
@@ -1747,7 +1747,7 @@
         const t = 'Time ' + mmss(elapsed);
         if (t !== hudCache.time) { hudCache.time = t; E_.time.textContent = t; }
         let n = 0; for (const p of inmates) if (hunting(p)) n++;
-        const lit = Math.min(tailEls.length, n); // one icon lights up per inmate on Flav's tail
+        const lit = Math.min(tailEls.length, n); // one icon lights up per inmate on Flavian's tail
         if (lit !== hudCache.tail) {
           if (hudCache.tail != null && lit > hudCache.tail) { E_.tail.classList.remove('flash'); void E_.tail.offsetWidth; E_.tail.classList.add('flash'); }
           hudCache.tail = lit;
