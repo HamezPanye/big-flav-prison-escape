@@ -1030,7 +1030,7 @@
         for (const s of segs) coilPath(g, s[0], s[1], s[2], s[3], 0, 0, rx, ry);
         g.stroke();
       }
-      // Flav's work ute: white double-cab with a canopy over the tray, amber roof beacons and rear chevrons (front = +x)
+      // Flav's work ute: white double-cab with a canopy over the tray and rear chevrons (front = +x)
       function ute(g, x, y, ang, s) {
         const L2 = 1.18, W2 = 0.48;
         g.save(); g.translate(x, y); g.rotate(ang); g.scale(s, s);
@@ -1049,10 +1049,6 @@
         g.beginPath(); g.moveTo(0.27, -0.39); g.lineTo(0.52, -0.33); g.lineTo(0.52, 0.33); g.lineTo(0.27, 0.39); g.closePath(); g.fill(); g.stroke();
         g.fillStyle = 'rgba(255,255,255,0.24)'; g.beginPath(); g.moveTo(0.31, -0.31); g.lineTo(0.46, -0.28); g.lineTo(0.46, -0.12); g.lineTo(0.31, -0.16); g.closePath(); g.fill();
         g.fillStyle = '#fbfbf9'; g.beginPath(); rr(g, -0.33, -0.39, 0.62, 0.78, 0.07); g.fill(); g.stroke(); // cab roof
-        g.fillStyle = '#2a2c30'; g.beginPath(); rr(g, 0.1, -0.31, 0.11, 0.62, 0.03); g.fill(); // light bar + two amber beacons
-        g.fillStyle = '#ff9f1a'; g.strokeStyle = '#7a3c00'; g.lineWidth = 0.02;
-        for (const by of [-0.23, 0.23]) { g.beginPath(); g.arc(0.155, by, 0.075, 0, TAU); g.fill(); g.stroke(); }
-        g.fillStyle = 'rgba(255,255,255,0.55)'; for (const by of [-0.23, 0.23]) { g.beginPath(); g.arc(0.135, by - 0.02, 0.025, 0, TAU); g.fill(); }
         g.fillStyle = '#27313b'; g.fillRect(-0.39, -0.33, 0.05, 0.66); // cab rear window
         const cx0 = -L2 + 0.05, cx1 = -0.43; // canopy over the tray
         g.fillStyle = '#e8e8e3'; g.strokeStyle = OUT; g.lineWidth = 0.035; g.beginPath(); rr(g, cx0, -W2 + 0.04, cx1 - cx0, W2 * 2 - 0.08, 0.09); g.fill(); g.stroke();
